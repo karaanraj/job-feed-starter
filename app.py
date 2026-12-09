@@ -5,7 +5,11 @@ from flask import Flask, jsonify, request
 
 from jobfeed.feed import load, search
 
-DATA_PATH = Path(__file__).resolve().parent / "data" / "jobs.json"
+_CANDIDATES = [
+    Path(__file__).resolve().parent / "data" / "jobs.json",
+    Path.cwd() / "data" / "jobs.json",
+]
+DATA_PATH = next((p for p in _CANDIDATES if p.exists()), _CANDIDATES[0])
 JOBS = load(DATA_PATH)
 
 app = Flask(__name__)
